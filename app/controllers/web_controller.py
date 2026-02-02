@@ -42,7 +42,7 @@ def get_todos(request: Request):
 @router.get("/juegos/nuevo", response_class=HTMLResponse)
 def get_juego_nuevo(request: Request):
     return templates.TemplateResponse(
-        "juego_form.html",
+        "juego_form.jinja",
         {"request": request, "modo": "nuevo", "juego": None, "error": None}
     )
 
@@ -73,7 +73,7 @@ def post_juego_nuevo(
         return RedirectResponse(url="/", status_code=303)
     except HTTPException as e:
         return templates.TemplateResponse(
-            "juego_form.html",
+            "juego_form.jinja",
             {"request": request, "modo": "nuevo", "juego": data, "error": e.detail},
             status_code=e.status_code
         )
@@ -83,7 +83,7 @@ def post_juego_nuevo(
 def get_juego_editar(request: Request, juego_id: int):
     juego = juegos_service.detalle(juego_id)
     return templates.TemplateResponse(
-        "juego_form.html",
+        "juego_form.jinja",
         {"request": request, "modo": "editar", "juego": juego, "error": None}
     )
 
@@ -115,7 +115,7 @@ def post_juego_editar(
         return RedirectResponse(url="/", status_code=303)
     except HTTPException as e:
         return templates.TemplateResponse(
-            "juego_form.html",
+            "juego_form.jinja",
             {"request": request, "modo": "editar", "juego": {"id": juego_id, **data}, "error": e.detail},
             status_code=e.status_code
         )

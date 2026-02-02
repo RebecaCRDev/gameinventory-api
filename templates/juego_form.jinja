@@ -1,0 +1,72 @@
+﻿<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>
+      {% if modo == "nuevo" %} Nuevo Videojuego {% else %} Editar Videojuego {% endif %}
+    </title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.2/font/bootstrap-icons.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+
+  <body class="bg-light">
+    <div class="container mt-5">
+      <h1 class="mb-4 text-center">
+        {% if modo == "nuevo" %} Agregar Videojuego {% else %} Editar Videojuego {% endif %}
+      </h1>
+
+      {% if error %}
+      <div class="alert alert-danger">{{ error }}</div>
+      {% endif %}
+
+      {% set estado = (juego.estado if juego else 1) %}
+
+      <div class="card shadow">
+        <div class="card-body">
+          <form
+            method="post"
+            action="{% if modo == 'nuevo' %}/juegos/nuevo{% else %}/juegos/editar/{{ juego.id }}{% endif %}"
+            class="row g-3"
+          >
+            <div class="col-md-6">
+              <label class="form-label">Titulo *</label>
+              <input name="titulo" class="form-control" required value="{{ juego.titulo if juego else '' }}" />
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Plataforma *</label>
+              <input name="plataforma" class="form-control" required value="{{ juego.plataforma if juego else '' }}" />
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Precio (EUR)</label>
+              <input type="number" name="precio" min="0" step="0.01" class="form-control" value="{{ juego.precio if juego else 0 }}" />
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Stock</label>
+              <input type="number" name="stock" min="0" class="form-control" value="{{ juego.stock if juego else 0 }}" />
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Estado</label>
+              <select name="estado" class="form-select">
+                <option value="1" {% if estado == 1 or estado == '1' %}selected{% endif %}>Activo</option>
+                <option value="0" {% if estado == 0 or estado == '0' %}selected{% endif %}>Inactivo</option>
+              </select>
+            </div>
+
+            <div class="col-12 d-flex gap-2 mt-3">
+              <button class="btn btn-success" type="submit">Guardar</button>
+              <a href="/" class="btn btn-secondary">Cancelar</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

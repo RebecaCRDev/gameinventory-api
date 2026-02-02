@@ -1,4 +1,4 @@
-# app/main.py
+﻿# app/main.py
 from fastapi import FastAPI, Request, Form, HTTPException
 from fastapi.responses import HTMLResponse, RedirectResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -143,7 +143,7 @@ def get_todos(request: Request):
 @app.get("/juegos/nuevo", response_class=HTMLResponse)
 def get_juego_nuevo(request: Request):
     return templates.TemplateResponse(
-        "pages/juego_form.html",
+        "juego_form.jinja",
         {"request": request, "modo": "nuevo", "juego": None, "error": None}
     )
 
@@ -166,7 +166,7 @@ def post_juego_nuevo(
 
     if not titulo or not plataforma:
         return templates.TemplateResponse(
-            "pages/juego_form.html",
+            "juego_form.jinja",
             {
                 "request": request,
                 "modo": "nuevo",
@@ -179,7 +179,7 @@ def post_juego_nuevo(
                     "stock": stock,
                     "estado": estado
                 },
-                "error": "Título y plataforma son obligatorios."
+                "error": "TÃ­tulo y plataforma son obligatorios."
             },
             status_code=400
         )
@@ -189,9 +189,9 @@ def post_juego_nuevo(
     except mysql.connector.Error as e:
         msg = str(e)
         if "Duplicate entry" in msg and "codigo" in msg:
-            msg = "Ese código (SKU) ya existe. Usa otro distinto o déjalo vacío."
+            msg = "Ese cÃ³digo (SKU) ya existe. Usa otro distinto o dÃ©jalo vacÃ­o."
         return templates.TemplateResponse(
-            "pages/juego_form.html",
+            "juego_form.jinja",
             {
                 "request": request,
                 "modo": "nuevo",
@@ -219,7 +219,7 @@ def get_juego_editar(request: Request, juego_id: int):
         raise HTTPException(status_code=404, detail="Juego no encontrado")
 
     return templates.TemplateResponse(
-        "pages/juego_form.html",
+        "juego_form.jinja",
         {"request": request, "modo": "editar", "juego": juego, "error": None}
     )
 
@@ -247,7 +247,7 @@ def post_juego_editar(
 
     if not titulo or not plataforma:
         return templates.TemplateResponse(
-            "pages/juego_form.html",
+            "juego_form.jinja",
             {
                 "request": request,
                 "modo": "editar",
@@ -261,7 +261,7 @@ def post_juego_editar(
                     "stock": stock,
                     "estado": estado
                 },
-                "error": "Título y plataforma son obligatorios."
+                "error": "TÃ­tulo y plataforma son obligatorios."
             },
             status_code=400
         )
@@ -271,9 +271,9 @@ def post_juego_editar(
     except mysql.connector.Error as e:
         msg = str(e)
         if "Duplicate entry" in msg and "codigo" in msg:
-            msg = "Ese código (SKU) ya existe. Usa otro distinto o déjalo vacío."
+            msg = "Ese cÃ³digo (SKU) ya existe. Usa otro distinto o dÃ©jalo vacÃ­o."
         return templates.TemplateResponse(
-            "pages/juego_form.html",
+            "juego_form.jinja",
             {
                 "request": request,
                 "modo": "editar",
